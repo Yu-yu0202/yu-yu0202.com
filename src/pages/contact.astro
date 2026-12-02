@@ -1,0 +1,132 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import CheckIcon from "~icons/radix-icons/check";
+import ClipboardCopyIcon from "~icons/radix-icons/clipboard-copy";
+import Cross2Icon from "~icons/radix-icons/cross-2";
+
+const email = "contact@yu-yu0202.com";
+const fingerprint = "794B DFAF 6950 B411 301C 52DE EFBE 7214 D295 1236";
+const keyUrl = `https://keys.openpgp.org/search?q=${fingerprint.replaceAll(" ", "")}`;
+---
+
+<MainLayout
+	title="お問い合わせ"
+	description="お問い合わせ先およびOpenPGP公開鍵について。"
+>
+	<article class="prose prose-radix mx-auto max-w-5xl py-8">
+		<h1>お問い合わせ</h1>
+
+		<p>お問い合わせは以下のメールアドレスまでお願いいたします。</p>
+
+		<a href={`mailto:${email}`}>{email}</a>
+
+		<h2>返信について</h2>
+
+		<p>
+			通常、数日以内に返信いたします。
+			法令・プライバシーに関するお問い合わせなど、
+			早急な対応が必要な場合は件名に「【至急】」とご記載ください。
+		</p>
+
+		<h2>OpenPGP</h2>
+
+		<p>
+			メール署名の確認には、以下のフィンガープリントをご利用ください。
+			なお、keys.openpgp.orgにも
+			<a href={keyUrl}>公開</a>
+			しています。
+		</p>
+
+		<div
+			class="not-prose flex items-center gap-3 rounded-lg border border-border bg-surface p-4"
+		>
+			<code
+				id="fingerprint"
+				class="min-w-0 flex-1 wrap-anywhere text-center font-mono text-sm font-medium text-foreground"
+			>
+				{fingerprint}
+			</code>
+
+			<button
+				id="copy-fingerprint"
+				type="button"
+				data-state="idle"
+				title="コピー"
+				aria-label="フィンガープリントをコピー"
+				class="group relative inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-foreground-muted transition-colors hover:bg-muted-hover hover:text-foreground focus-visible:outline-2 focus-visible:outline-accent-ring"
+			>
+				<span
+					class="copy-icon group-data-[state=idle]:scale-100 group-data-[state=idle]:opacity-100"
+				>
+					<ClipboardCopyIcon class="size-4" />
+				</span>
+
+				<span
+					class="copy-icon text-green-600 group-data-[state=success]:scale-100 group-data-[state=success]:opacity-100"
+				>
+					<CheckIcon class="size-4" />
+				</span>
+
+				<span
+					class="copy-icon text-red-600 group-data-[state=error]:scale-100 group-data-[state=error]:opacity-100"
+				>
+					<Cross2Icon class="size-4" />
+				</span>
+			</button>
+
+			<span id="copy-status" class="sr-only" role="status"></span>
+		</div>
+
+		<p>
+			この鍵で署名したメールを送信しています。
+			必要に応じて署名の確認にご利用ください。
+		</p>
+	</article>
+</MainLayout>
+
+<script>
+const button = document.querySelector<HTMLButtonElement>("#copy-fingerprint");
+
+const fingerprint = document.getElementById("fingerprint")?.textContent?.trim();
+
+const status = document.getElementById("copy-status");
+
+let timer: ReturnType<typeof setTimeout> | undefined;
+
+button?.addEventListener("click", async () => {
+	if (!fingerprint) return;
+
+	clearTimeout(timer);
+
+	try {
+		await navigator.clipboard.writeText(fingerprint);
+		button.dataset.state = "success";
+		if (status) status.textContent = "コピーしました";
+	} catch (error) {
+		console.error("Failed to copy:", error);
+		button.dataset.state = "error";
+		if (status) status.textContent = "コピーに失敗しました";
+	}
+
+	timer = setTimeout(() => {
+		button.dataset.state = "idle";
+		if (status) status.textContent = "";
+	}, 2000);
+});
+</script>
+
+<style>
+.copy-icon {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	scale: 0.75;
+	opacity: 0;
+	pointer-events: none;
+	transition:
+		scale 200ms,
+		opacity 200ms;
+}
+</style>

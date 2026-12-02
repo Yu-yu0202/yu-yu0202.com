@@ -1,0 +1,75 @@
+---
+layout: "@/layouts/ServiceLayout.astro"
+title: "AviUtl Release Notify"
+description: "AviUtl2・AviUtl2 Plugin SDKのリリースを通知するDiscord Botです。"
+---
+
+import { Image } from "astro:assets";
+import notifyAviUtl2Image from "@/assets/images/service/aviutl-release-notify/notify-aviutl2.png";
+import notifySDKImage from "@/assets/images/service/aviutl-release-notify/notify-sdk.png";
+
+AviUtl2・AviUtl2 Plugin SDKのリリースを通知するDiscord Botです。
+
+3時間毎にリリース情報を監視します。また、手動で更新をチェックすることも可能です。
+
+新しいリリースがあれば、Discordの指定したチャンネルに通知します。
+
+<figure>
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <Image
+        src={notifyAviUtl2Image}
+        alt="AviUtl2のリリースを通知する様子"
+        class="m-0 w-full rounded-lg"
+        />
+        <Image
+        src={notifySDKImage}
+        alt="AviUtl2 Plugin SDKのリリースを通知する様子"
+        class="m-0 w-full rounded-lg"
+        />
+    </div>
+    <figcaption class="text-center">
+        リリースを通知する様子
+    </figcaption>
+</figure>
+
+## 1. 導入
+
+[Discordに追加する](https://discord.com/oauth2/authorize?client_id=1416628772710645851)
+
+## 2. 使用方法
+
+### 通知の登録
+
+通知チャンネルを登録するには、`/register` コマンドを使用します。
+
+コマンドを実行するユーザーが「サーバーを管理」権限を有している必要があります。
+
+例：`/register 対象チャンネル:#aviutl2-releases`
+
+### 通知の解除
+
+通知チャンネルを解除するには、`/unregister` コマンドを使用します。
+
+コマンドを実行するユーザーが「サーバーを管理」権限を有している必要があります。
+
+例：`/unregister 対象チャンネル:#aviutl2-releases`
+
+### 手動で更新をチェック
+
+手動でリリース情報の更新をチェックするには、`/update` コマンドを使用します。
+
+### 通知内容
+
+通知される内容は以下の通りです。
+
+- リリースのタイトル
+- リリースノートの概要
+- リリース日時
+- ダウンロードリンク
+
+### リリース情報の表示
+
+リリース情報を表示するには、`/getlatestinfo` コマンドを使用します。
+
+- AviUtl2：`/getlatestinfo type:AviUtl2`
+- Plugin SDK：`/getlatestinfo type:SDK`

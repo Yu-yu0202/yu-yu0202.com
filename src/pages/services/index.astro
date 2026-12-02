@@ -1,0 +1,51 @@
+---
+import { Image } from "astro:assets";
+import aviutlReleaseNotifyIcon from "@/assets/images/service/aviutl-release-notify/icon.png";
+import aviutl2StyleConfEditorIcon from "@/assets/images/service/aviutl2-style-conf-editor/icon.png";
+import ServiceCard from "@/components/ServiceCard.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+---
+
+<MainLayout
+	title="サービス一覧"
+	description="開発・提供しているサービスやソフトウェアの一覧です。"
+>
+	<div class="mx-auto max-w-5xl space-y-8 py-8">
+		<header class="space-y-2">
+			<h1 class="text-3xl font-bold tracking-tight">サービス一覧</h1>
+			<p class="text-foreground-muted">
+				開発・提供しているサービスやソフトウェアです。
+			</p>
+		</header>
+
+		<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+			<ServiceCard
+				href="/services/aviutl-release-notify"
+				title="AviUtl Release Notify"
+				description="AviUtl2・AviUtl2 Plugin SDKのリリースを通知するDiscord Bot。"
+			>
+				<Image
+					src={aviutlReleaseNotifyIcon}
+					alt=""
+					width={128}
+					height={128}
+					class="size-full object-contain"
+				/>
+			</ServiceCard>
+
+			<ServiceCard
+				href="/services/aviutl2-style-conf-editor"
+				title="AviUtl2 Style Conf Editor"
+				description="AviUtl2のstyle.confを視覚的に編集するためのツール。"
+			>
+				<Image
+					src={aviutl2StyleConfEditorIcon}
+					alt=""
+					width={128}
+					height={128}
+					class="size-full object-contain"
+				/>
+			</ServiceCard>
+		</div>
+	</div>
+</MainLayout>

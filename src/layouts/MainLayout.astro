@@ -1,0 +1,185 @@
+---
+import BudouX from "@/components/BudouX.astro";
+import ThemeSwitcher from "@/components/ThemeSwitcher.tsx";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import type { Props as BaseProps } from "./BaseLayout.astro";
+
+type Props = BaseProps;
+
+const { title, description, noindex } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} noindex={noindex}>
+	<div class="flex min-h-dvh flex-col">
+		<header
+			class="sticky top-0 z-10 flex flex-col items-stretch gap-2 border-b border-(--gray-a6) bg-surface/10 px-(--space-4) py-(--space-3) backdrop-blur-md sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-4"
+		>
+			<a href="/" class="text-3xl leading-10 font-medium m-0"
+				>ゆーゆーのお部屋</a
+			>
+
+			<nav
+				class="flex w-full items-center justify-between gap-2 text-sm font-light tracking-wide text-(--gray-12) sm:w-auto sm:justify-start sm:gap-4 sm:text-base"
+			>
+				<a
+					href="/blog"
+					class="nav-link nav-link-blog inline-block relative py-1 text-(--gray-12) no-underline transition-colors"
+				>
+					Blog
+				</a>
+
+				<span
+					aria-hidden="true"
+					class="hidden items-center px-1 sm:inline-flex"
+				>
+					<svg
+						width="2"
+						height="20"
+						viewBox="0 0 2 20"
+						fill="none"
+						xmlns="http://www.w3.org/2000/svg"
+						class="text-(--gray-a8)"
+					>
+						<title>Separator Bar</title>
+						<rect
+							x="0"
+							y="0"
+							width="2"
+							height="20"
+							rx="1"
+							fill="currentColor"
+						/>
+					</svg>
+				</span>
+
+				<a
+					href="/services"
+					class="nav-link nav-link-services inline-block relative py-1 text-(--gray-12) no-underline transition-colors"
+				>
+					Services
+				</a>
+
+				<span
+					aria-hidden="true"
+					class="hidden items-center px-1 sm:inline-flex"
+				>
+					<svg
+						width="2"
+						height="20"
+						viewBox="0 0 2 20"
+						fill="none"
+						xmlns="http://www.w3.org/2000/svg"
+						class="text-(--gray-a8)"
+					>
+						<title>Separator Bar</title>
+						<rect
+							x="0"
+							y="0"
+							width="2"
+							height="20"
+							rx="1"
+							fill="currentColor"
+						/>
+					</svg>
+				</span>
+
+				<a
+					href="/contact"
+					class="nav-link nav-link-contact inline-block relative py-1 text-(--gray-12) no-underline transition-colors"
+				>
+					Contact
+				</a>
+
+				<span
+					aria-hidden="true"
+					class="hidden items-center px-1 sm:inline-flex"
+				>
+					<svg
+						width="2"
+						height="20"
+						viewBox="0 0 2 20"
+						fill="none"
+						xmlns="http://www.w3.org/2000/svg"
+						class="text-(--gray-a8)"
+					>
+						<title>Separator Bar</title>
+						<rect
+							x="0"
+							y="0"
+							width="2"
+							height="20"
+							rx="1"
+							fill="currentColor"
+						/>
+					</svg>
+				</span>
+
+				<ThemeSwitcher client:load />
+			</nav>
+		</header>
+
+		<main
+			class="mx-auto w-full max-w-7xl flex-1 px-4 py-3 text-[18px] font-light sm:px-8"
+		>
+			<BudouX>
+				<slot name="main">
+					<slot />
+				</slot>
+			</BudouX>
+		</main>
+
+		<footer class="mt-auto border-t border-(--gray-a4) py-8">
+			<div
+				class="mx-auto flex w-full max-w-5xl flex-col items-center justify-between gap-4 px-4 text-sm text-(--gray-11) sm:flex-row sm:px-8"
+			>
+				<div>&copy; 2026 ゆーゆーのお部屋 All rights reserved.</div>
+
+				<nav class="flex items-center space-x-6">
+					<a
+						href="/contact"
+						class="hover:underline hover:text-(--gray-12) transition-colors"
+					>
+						お問い合わせ
+					</a>
+					<a
+						href="/privacy"
+						class="hover:underline hover:text-(--gray-12) transition-colors"
+					>
+						プライバシーポリシー
+					</a>
+				</nav>
+			</div>
+		</footer>
+	</div>
+
+	<style>
+	.nav-link::after {
+		content: "";
+
+		position: absolute;
+		left: 50%;
+		bottom: 2px;
+
+		width: 10px;
+		height: 1px;
+
+		background: currentColor;
+
+		transform: translateX(-50%) scaleX(0);
+
+		transition: transform 200ms ease-out;
+	}
+
+	.nav-link-blog:hover::after {
+		transform: translateX(-50%) scaleX(4);
+	}
+
+	.nav-link-services:hover::after {
+		transform: translateX(-50%) scaleX(7);
+	}
+
+	.nav-link-contact:hover::after {
+		transform: translateX(-50%) scaleX(6);
+	}
+	</style>
+</BaseLayout>

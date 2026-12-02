@@ -1,0 +1,69 @@
+---
+import "@/styles/global.css";
+import { Font } from "astro:assets";
+
+export interface Props {
+	title?: string;
+	description?: string;
+	noindex?: boolean;
+}
+
+const { title, description, noindex = false } = Astro.props;
+
+const siteName = "yu-yu0202.com";
+const pageTitle = title ? `${title} | ${siteName}` : siteName;
+
+const canonical = Astro.site
+	? new URL(Astro.url.pathname, Astro.site)
+	: undefined;
+---
+
+<!DOCTYPE html>
+<html lang="ja">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="generator" content={Astro.generator}>
+
+		<title>{pageTitle}</title>
+
+		{description && <meta name="description" content={description} />}
+		{noindex && <meta name="robots" content="noindex" />}
+		{canonical && <link rel="canonical" href={canonical} />}
+
+		<link rel="icon" type="text/svg+xml" href="/favicon.svg">
+		<link rel="icon" href="/favicon.ico">
+		<link rel="sitemap" href="/sitemap-index.xml">
+
+		<script is:inline data-cfasync="false">
+		const theme =
+			(() => {
+				try {
+					return localStorage.getItem("theme");
+				} catch {}
+			})() ?? undefined;
+
+		const isDark =
+			theme === "dark" ||
+			(theme !== "light" &&
+				window.matchMedia("(prefers-color-scheme: dark)").matches);
+
+		document.documentElement.classList.toggle("dark", isDark);
+		document.documentElement.classList.toggle("light", !isDark);
+		</script>
+
+		<Font
+			cssVariable="--font-gen-interface-jp"
+			preload={[{ weight: 500, style: "normal" }]}
+		/>
+		<Font cssVariable="--font-fira-code" />
+
+		<slot name="head" />
+	</head>
+
+	<body
+		class="min-h-dvh bg-background text-foreground font-sans font-medium antialiased"
+	>
+		<slot />
+	</body>
+</html>

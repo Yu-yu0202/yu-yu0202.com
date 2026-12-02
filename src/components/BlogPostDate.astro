@@ -1,0 +1,13 @@
+---
+interface Props {
+	date: Date;
+}
+
+const { date } = Astro.props;
+const label = date.toLocaleDateString("ja-JP", {
+	dateStyle: "long",
+	timeZone: "Asia/Tokyo",
+});
+---
+
+<time datetime={date.toISOString()}>{label}</time>

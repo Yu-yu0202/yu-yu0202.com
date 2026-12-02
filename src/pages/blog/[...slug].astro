@@ -1,0 +1,120 @@
+---
+import "katex/dist/katex.min.css";
+import { getCollection, render } from "astro:content";
+import BlogPostDate from "@/components/BlogPostDate.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+import "rehype-github-alerts/styling/css/index.css";
+import BudouX from "@/components/BudouX.astro";
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+	const posts = await getCollection("blog", ({ data }) => !data.draft);
+
+	return posts.map((post) => ({
+		params: { slug: post.id },
+		props: { post },
+	}));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, description, publishedAt, updatedAt, tags, cover } = post.data;
+---
+
+<MainLayout title={title} description={description}>
+	<article class="mx-auto w-full max-w-3xl py-8 sm:py-12">
+		<a
+			href="/blog"
+			class="inline-flex items-center gap-2 rounded-sm text-sm font-medium text-accent-text hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-ring"
+		>
+			<span aria-hidden="true">←</span> 記事一覧
+		</a>
+
+		<header class="mt-6 border-b border-border pb-6">
+			<div
+				class="flex flex-wrap gap-x-4 gap-y-1 text-sm font-normal text-foreground-muted"
+			>
+				<BlogPostDate date={publishedAt} />
+				{updatedAt && updatedAt > publishedAt && (
+					<span>
+						更新 <BlogPostDate date={updatedAt} />
+					</span>
+				)}
+			</div>
+			<h1
+				class="mt-2 text-3xl leading-tight font-semibold tracking-tight wrap-anywhere sm:text-4xl"
+			>
+				{title}
+			</h1>
+			<p
+				class="mt-3 text-base leading-relaxed font-normal text-foreground-muted wrap-anywhere"
+			>
+				{description}
+			</p>
+			{tags.length > 0 && (
+				<ul aria-label="タグ" class="mt-4 flex flex-wrap gap-2 text-xs">
+					{tags.map((tag) => (
+						<li class="rounded-full bg-muted px-2.5 py-1 text-foreground-muted wrap-anywhere">
+							{tag}
+						</li>
+					))}
+				</ul>
+			)}
+		</header>
+
+		{cover && (
+			<img
+				src={cover}
+				alt=""
+				class="mt-6 aspect-video w-full rounded-xl bg-muted object-cover"
+			/>
+		)}
+
+		<div
+			class="prose prose-radix mt-6 min-w-0 max-w-none text-[17px] prose-pre:font-medium prose-code:font-semibold prose-pre:prose-code:font-medium leading-relaxed font-normal wrap-break-word prose-code:before:content-none prose-code:after:content-none prose-img:h-auto prose-img:max-w-full prose-pre:max-w-full"
+		>
+			<BudouX>
+				<Content />
+			</BudouX>
+		</div>
+	</article>
+</MainLayout>
+
+<style>
+:global(html.light) .prose {
+	--rehype-github-alerts-note-color: #0969da;
+	--rehype-github-alerts-tip-color: #1a7f37;
+	--rehype-github-alerts-important-color: #8250df;
+	--rehype-github-alerts-warning-color: #9a6700;
+	--rehype-github-alerts-caution-color: #d1242f;
+}
+
+:global(html.dark) .prose {
+	--rehype-github-alerts-note-color: #4493f8;
+	--rehype-github-alerts-tip-color: #3fb950;
+	--rehype-github-alerts-important-color: #ab7df8;
+	--rehype-github-alerts-warning-color: #d29922;
+	--rehype-github-alerts-caution-color: #f85149;
+}
+
+.katex-display {
+	overflow-x: auto;
+	overflow-y: hidden;
+	padding-block: 0.5rem;
+}
+
+.prose :global(table) {
+	display: block;
+	overflow-x: auto;
+}
+
+.prose code {
+	font-weight: 600;
+}
+
+.prose pre,
+.prose pre code {
+	font-weight: 700;
+}
+</style>

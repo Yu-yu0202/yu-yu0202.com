@@ -1,0 +1,78 @@
+---
+layout: "@/layouts/ServiceLayout.astro"
+title: "AviUtl2 Style Conf Editor"
+description: "AviUtl2のスタイル設定ファイル（style.conf）を視覚的に編集するためのツールです。"
+---
+
+import { Image } from "astro:assets";
+import screenshotDark from "@/assets/images/service/aviutl2-style-conf-editor/screenshot-dark.png";
+import screenshotLight from "@/assets/images/service/aviutl2-style-conf-editor/screenshot-light.png";
+
+AviUtl2のスタイル設定ファイル（`style.conf`）を編集するためのツールです。
+
+カラーピッカーなどを用いて、スタイル設定ファイルを簡単かつ視覚的に編集できます。
+
+<figure>
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <Image
+        src={screenshotDark}
+        alt="AviUtl2 Style Conf Editor（ダークモード）"
+        class="m-0 w-full rounded-lg"
+        />
+        <Image
+        src={screenshotLight}
+        alt="AviUtl2 Style Conf Editor（ライトモード）"
+        class="m-0 w-full rounded-lg"
+        />
+    </div>
+    <figcaption class="text-center">
+        AviUtl2 Style Conf Editorのスクリーンショット
+    </figcaption>
+</figure>
+
+## 0. 動作環境・要件
+
+- 64bit Windows 10以降（動作確認済み：Windows 11）
+- AviUtl ExEdit2がインストール済みであること
+
+古いバージョンとの互換性は保証できません。最新版の使用を推奨します。
+
+## 1. 導入方法
+
+[GitHub Releases](https://github.com/Yu-yu0202/AviUtl2-style-config-editor/releases/latest)
+から、最新版の `aviutl2-style-config-editor.exe` をダウンロードしてください。
+
+ダウンロードしたファイルを実行すると、AviUtl2 Style Conf Editorが起動します。
+
+Windows Defender SmartScreenによる警告が表示される場合があります。
+
+当ソフトウェアは[オープンソース](https://github.com/Yu-yu0202/AviUtl2-style-config-editor)で公開されており、ソースコードを確認することもできます。
+
+## 2. 使用方法
+
+### 1. style.confを開く
+
+上部から「ファイルを開く」を選択し、`style.conf` ファイルを指定してください。
+
+通常、このファイルは以下のいずれかのディレクトリに存在します。
+
+- AviUtl2のインストールディレクトリ
+- `%APPDATA%\aviutl2\`
+
+### 2. バックアップの作成
+
+**`style.conf` を編集する前に、バックアップを行うことを強く推奨します。**
+
+編集後に不具合が発生した場合、バックアップから復元することで元の状態に戻すことができます。
+
+バックアップは、上部から「バックアップを作成」を選択することで行えます。
+
+### 3. 編集方法
+
+画面に表示されている各項目を編集することで、`style.conf` の内容を変更できます。
+
+色項目は、カラーピッカーを使用して視覚的に編集することができます。
+
+### 4. 保存方法
+
+編集が完了したら、上部から「設定を保存」を選択することで、`style.conf` に変更を反映できます。

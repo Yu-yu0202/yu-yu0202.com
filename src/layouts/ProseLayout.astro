@@ -1,0 +1,29 @@
+---
+import BudouX from "@/components/BudouX.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+
+interface Props {
+	frontmatter: {
+		title: string;
+		description?: string;
+		noindex?: boolean;
+	};
+}
+
+const { frontmatter } = Astro.props;
+---
+
+<MainLayout
+	title={frontmatter.title}
+	description={frontmatter.description}
+	noindex={frontmatter.noindex}
+>
+	<article
+		class="prose prose-radix prose-code:before:content-none prose-code:after:content-none mx-auto max-w-5xl py-8"
+	>
+		<BudouX>
+			<h1>{frontmatter.title}</h1>
+			<slot />
+		</BudouX>
+	</article>
+</MainLayout>

@@ -1,0 +1,8 @@
+---
+import { loadDefaultJapaneseParser } from "budoux";
+
+const parser = loadDefaultJapaneseParser();
+const html = await Astro.slots.render("default");
+---
+
+<Fragment set:html={parser.translateHTMLString(`<div>${html}</div>`)} />

@@ -1,0 +1,20 @@
+---
+import BudouX from "@/components/BudouX.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+
+const { frontmatter } = Astro.props;
+---
+
+<MainLayout
+	title={`${frontmatter.title} | サービス紹介`}
+	description={frontmatter.description}
+>
+	<article
+		class="prose prose-radix prose-code:before:content-none prose-code:after:content-none mx-auto max-w-5xl py-8"
+	>
+		<h1>{frontmatter.title}</h1>
+		<BudouX>
+			<slot />
+		</BudouX>
+	</article>
+</MainLayout>
