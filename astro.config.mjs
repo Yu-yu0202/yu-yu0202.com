@@ -4,6 +4,7 @@ import { unified } from "@astrojs/markdown-remark";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import solidJs from "@astrojs/solid-js";
+import simpleCriticalCss from "@gezellig/astro-simple-critical-css";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, fontProviders } from "astro/config";
 import { rehypeGithubAlerts } from "rehype-github-alerts";
@@ -14,7 +15,21 @@ import Icons from "unplugin-icons/vite";
 // https://astro.build/config
 export default defineConfig({
 	site: "https://yu-yu0202.com",
-	integrations: [solidJs(), mdx(), sitemap()],
+	integrations: [
+		solidJs(),
+		mdx(),
+		sitemap(),
+		simpleCriticalCss({
+			cache: true,
+			beastiesOptions: {
+				preload: "swap",
+				pruneSource: false,
+				reduceInlineStyles: false,
+				fonts: false,
+				noscriptFallback: true,
+			},
+		}),
+	],
 
 	markdown: {
 		processor: unified({

@@ -30,6 +30,7 @@
   },
   "devDependencies": {
     "@astrojs/markdown-remark": "^7.3.10",
+    "@gezellig/astro-simple-critical-css": "^0.3.0",
     "@iconify-json/radix-icons": "^1.2.6",
     "@tailwindcss/typography": "^0.5.20",
     "katex": "^0.19.1",
