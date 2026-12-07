@@ -34,11 +34,37 @@ export default defineConfig({
 			}),
 			name: "Gen Interface JP",
 			cssVariable: "--font-gen-interface-jp",
+			weights: [300],
+			styles: ["normal"],
+			options: {
+				package: "gen-interface-jp",
+				file: "300.css",
+			},
+		},
+		{
+			provider: fontProviders.npm({
+				remote: false,
+			}),
+			name: "Gen Interface JP",
+			cssVariable: "--font-gen-interface-jp",
 			weights: [400],
 			styles: ["normal"],
 			options: {
 				package: "gen-interface-jp",
 				file: "400.css",
+			},
+		},
+		{
+			provider: fontProviders.npm({
+				remote: false,
+			}),
+			name: "Gen Interface JP",
+			cssVariable: "--font-gen-interface-jp",
+			weights: [500],
+			styles: ["normal"],
+			options: {
+				package: "gen-interface-jp",
+				file: "500.css",
 			},
 		},
 		{
