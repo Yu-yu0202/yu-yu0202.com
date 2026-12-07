@@ -91,4 +91,14 @@ export default defineConfig({
 			fallbacks: ["monospace"],
 		},
 	],
+
+	image: {
+		remotePatterns: [
+			{
+				protocol: "https",
+				hostname: "skillicons.dev",
+				pathname: "/icons",
+			},
+		],
+	},
 });
