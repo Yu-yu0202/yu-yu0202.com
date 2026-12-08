@@ -43,51 +43,21 @@ export default defineConfig({
 	},
 
 	fonts: [
-		{
+		...[300, 400, 500].map((weight) => ({
 			provider: fontProviders.npm({
 				remote: false,
 			}),
 			name: "Gen Interface JP",
 			cssVariable: "--font-gen-interface-jp",
-			weights: [300],
+			weights: [weight],
 			styles: ["normal"],
 			optimizedFallbacks: false,
-			fallbacks: ["sans-serif"],
+			fallbacks: ["Inter", "Noto Sans JP", "system-ui"],
 			options: {
 				package: "gen-interface-jp",
-				file: "300.css",
+				file: `${weight}.css`,
 			},
-		},
-		{
-			provider: fontProviders.npm({
-				remote: false,
-			}),
-			name: "Gen Interface JP",
-			cssVariable: "--font-gen-interface-jp",
-			weights: [400],
-			styles: ["normal"],
-			optimizedFallbacks: false,
-			fallbacks: ["sans-serif"],
-			options: {
-				package: "gen-interface-jp",
-				file: "400.css",
-			},
-		},
-		{
-			provider: fontProviders.npm({
-				remote: false,
-			}),
-			name: "Gen Interface JP",
-			cssVariable: "--font-gen-interface-jp",
-			weights: [500],
-			styles: ["normal"],
-			optimizedFallbacks: false,
-			fallbacks: ["sans-serif"],
-			options: {
-				package: "gen-interface-jp",
-				file: "500.css",
-			},
-		},
+		})),
 		{
 			provider: fontProviders.fontsource(),
 			name: "Fira Code",
