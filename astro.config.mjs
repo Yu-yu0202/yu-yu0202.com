@@ -51,6 +51,8 @@ export default defineConfig({
 			cssVariable: "--font-gen-interface-jp",
 			weights: [300],
 			styles: ["normal"],
+			optimizedFallbacks: false,
+			fallbacks: ["sans-serif"],
 			options: {
 				package: "gen-interface-jp",
 				file: "300.css",
@@ -64,6 +66,8 @@ export default defineConfig({
 			cssVariable: "--font-gen-interface-jp",
 			weights: [400],
 			styles: ["normal"],
+			optimizedFallbacks: false,
+			fallbacks: ["sans-serif"],
 			options: {
 				package: "gen-interface-jp",
 				file: "400.css",
@@ -77,6 +81,8 @@ export default defineConfig({
 			cssVariable: "--font-gen-interface-jp",
 			weights: [500],
 			styles: ["normal"],
+			optimizedFallbacks: false,
+			fallbacks: ["sans-serif"],
 			options: {
 				package: "gen-interface-jp",
 				file: "500.css",
